@@ -1,4 +1,4 @@
-Basic Template:
+One script, one command:
 ```
 using System.Collections;
 using System.Collections.Generic;
@@ -16,7 +16,6 @@ public class CommandTemplate : MonoBehaviour, ICommand
         Shell.Main.UnregisterCmd("COMMANDNAME", this);
     }
 
-    //Called by the help command
     public string[] GetSyntaxes(string label)
     {
         if (label == "COMMANDNAME")
@@ -24,7 +23,6 @@ public class CommandTemplate : MonoBehaviour, ICommand
 
         return new string[0];
     }
-    //Called by the help command
     public string[] GetInfos(string label)
     {
         if (label == "COMMANDNAME")
@@ -32,14 +30,12 @@ public class CommandTemplate : MonoBehaviour, ICommand
 
         return new string[0];
     }
-    //Called when the user press the autocompletion key (usually tab)
     public string GetCompletion(string label, string args, out List<string> options)
     {
         options = new List<string>();
         return args;
     }
 
-    //Called by the shell
     public bool Execute(string label, string[] args)
     {
         if (label == "COMMANDNAME")
@@ -49,7 +45,7 @@ public class CommandTemplate : MonoBehaviour, ICommand
     }
 }
 ```
-Usually, we want to create multiple commands in one script:
+One script, multiple commands:
 ```
 using System.Collections;
 using System.Collections.Generic;
@@ -71,7 +67,6 @@ public class CommandTemplate : MonoBehaviour, ICommand
         Shell.Main.UnregisterCmd("COMMANDNAME2", this);
     }
 
-    //Called by the help command
     public string[] GetSyntaxes(string label)
     {
         switch (label)
@@ -85,7 +80,6 @@ public class CommandTemplate : MonoBehaviour, ICommand
         }
         return new string[0];
     }
-    //Called by the help command
     public string[] GetInfos(string label)
     {
         switch (label)
@@ -99,14 +93,12 @@ public class CommandTemplate : MonoBehaviour, ICommand
         }
         return new string[0];
     }
-    //Called when the user press the autocompletion key (usually tab)
     public string GetCompletion(string label, string args, out List<string> options)
     {
         options = new List<string>();
         return args;
     }
 
-    //Called by the shell
     public bool Execute(string label, string[] args)
     {
         switch (label)
@@ -121,11 +113,4 @@ public class CommandTemplate : MonoBehaviour, ICommand
         return true;
     }
 }
-```
-If one type 'help COMMANDNAME0', this will display the following:
-```
-$> help COMMANDNAME0
-COMMANDNAME0 SYNTAX0: INFORMATION0
-COMMANDNAME0 SYNTAX1: INFORMATION1
-COMMANDNAME0 SYNTAX2: INFORMATION2
 ```
