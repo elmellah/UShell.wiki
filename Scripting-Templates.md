@@ -1,5 +1,5 @@
 One script, one command:
-```
+```csharp
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -46,7 +46,7 @@ public class CommandTemplate : MonoBehaviour, ICommand
 }
 ```
 One script, multiple commands:
-```
+```csharp
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
