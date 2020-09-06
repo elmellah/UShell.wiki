@@ -1,5 +1,5 @@
 When implementing the ICommand interface, you can define a method for the shell to autocomplete a command.
-You can either use your own method or use the Utils.GetCompletion method.
+You can either use your own implementation or use the Utils.GetCompletion method.
 Example:
 ```
 public string GetCompletion(string label, string args, out List<string> options)
