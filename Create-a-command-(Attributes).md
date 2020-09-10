@@ -1,4 +1,5 @@
 Given a script, you can easily create commands to interact with your code at runtime using attributes.
+The **Convar** attribute can be applied to fields and properties. The **Cmd** attribute can be applied to method.
 ```csharp
 using System.Collections;
 using System.Collections.Generic;
